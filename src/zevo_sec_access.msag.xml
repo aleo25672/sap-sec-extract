@@ -3,46 +3,40 @@
  <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
   <asx:values>
    <T100A>
-    <ARBGB>ZEVO_SETTINGS</ARBGB>
+    <ARBGB>ZEVO_SEC_ACCESS</ARBGB>
     <MASTERLANG>E</MASTERLANG>
-    <STEXT>Security settings extract</STEXT>
+    <STEXT>Security access extract</STEXT>
    </T100A>
    <T100>
     <T100>
      <SPRSL>E</SPRSL>
-     <ARBGB>ZEVO_SETTINGS</ARBGB>
+     <ARBGB>ZEVO_SEC_ACCESS</ARBGB>
      <MSGNR>001</MSGNR>
-     <TEXT>Not authorized to display security settings</TEXT>
+     <TEXT>Not authorized to display users and access assignments</TEXT>
     </T100>
     <T100>
      <SPRSL>E</SPRSL>
-     <ARBGB>ZEVO_SETTINGS</ARBGB>
+     <ARBGB>ZEVO_SEC_ACCESS</ARBGB>
      <MSGNR>002</MSGNR>
-     <TEXT>Profile parameter values could not be read</TEXT>
-    </T100>
-    <T100>
-     <SPRSL>E</SPRSL>
-     <ARBGB>ZEVO_SETTINGS</ARBGB>
-     <MSGNR>003</MSGNR>
-     <TEXT>Security policy values could not be read</TEXT>
-    </T100>
-    <T100>
-     <SPRSL>E</SPRSL>
-     <ARBGB>ZEVO_SETTINGS</ARBGB>
-     <MSGNR>004</MSGNR>
      <TEXT>Filter field &amp;1 is not supported</TEXT>
     </T100>
     <T100>
      <SPRSL>E</SPRSL>
-     <ARBGB>ZEVO_SETTINGS</ARBGB>
-     <MSGNR>005</MSGNR>
-     <TEXT>A filter on &amp;1 is required</TEXT>
+     <ARBGB>ZEVO_SEC_ACCESS</ARBGB>
+     <MSGNR>003</MSGNR>
+     <TEXT>Workload aggregate could not be read</TEXT>
     </T100>
     <T100>
      <SPRSL>E</SPRSL>
-     <ARBGB>ZEVO_SETTINGS</ARBGB>
-     <MSGNR>006</MSGNR>
-     <TEXT>System information could not be read</TEXT>
+     <ARBGB>ZEVO_SEC_ACCESS</ARBGB>
+     <MSGNR>004</MSGNR>
+     <TEXT>Not authorized to display workload statistics</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZEVO_SEC_ACCESS</ARBGB>
+     <MSGNR>005</MSGNR>
+     <TEXT>A filter on &amp;1 is required</TEXT>
     </T100>
    </T100>
   </asx:values>

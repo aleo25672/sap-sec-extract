@@ -10,7 +10,7 @@ CLASS zevo_cx_access DEFINITION
 
     CONSTANTS:
       BEGIN OF not_authorized,
-        msgid TYPE symsgid VALUE 'ZEVO_ACCESS',
+        msgid TYPE symsgid VALUE 'ZEVO_SEC_ACCESS',
         msgno TYPE symsgno VALUE '001',
         attr1 TYPE scx_attrname VALUE '',
         attr2 TYPE scx_attrname VALUE '',
@@ -18,7 +18,7 @@ CLASS zevo_cx_access DEFINITION
         attr4 TYPE scx_attrname VALUE '',
       END OF not_authorized,
       BEGIN OF filter_not_supported,
-        msgid TYPE symsgid VALUE 'ZEVO_ACCESS',
+        msgid TYPE symsgid VALUE 'ZEVO_SEC_ACCESS',
         msgno TYPE symsgno VALUE '002',
         attr1 TYPE scx_attrname VALUE 'FILTER_NAME',
         attr2 TYPE scx_attrname VALUE '',
@@ -26,7 +26,7 @@ CLASS zevo_cx_access DEFINITION
         attr4 TYPE scx_attrname VALUE '',
       END OF filter_not_supported,
       BEGIN OF filter_required,
-        msgid TYPE symsgid VALUE 'ZEVO_ACCESS',
+        msgid TYPE symsgid VALUE 'ZEVO_SEC_ACCESS',
         msgno TYPE symsgno VALUE '005',
         attr1 TYPE scx_attrname VALUE 'FILTER_NAME',
         attr2 TYPE scx_attrname VALUE '',

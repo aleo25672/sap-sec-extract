@@ -118,7 +118,7 @@ CLASS zevo_cl_tcode_usage_db IMPLEMENTATION.
       RETURN.
     ENDIF.
     " Message 003. The text id is local so this class activates against the current exception.
-    ls_text-msgid = |ZEVO_ACCESS|.
+    ls_text-msgid = |ZEVO_SEC_ACCESS|.
     ls_text-msgno = |003|.
     RAISE EXCEPTION TYPE zevo_cx_access
       EXPORTING
