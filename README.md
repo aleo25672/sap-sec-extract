@@ -6,7 +6,7 @@ The service returns raw values and, where a value is derived, the derivation. Th
 
 Activate this package on S/4HANA 2025 (ABAP Platform 2025), on-premise or private cloud. It is not ABAP Cloud. `CL_SPFL_PROFILE_PARAMETER` is the class RSPFPAR uses, and it is not a released Cloud API.
 
-The same repository contains a second service, `ZAPI_SEC_ACCESS`, for the account and assignment population. That service is documented under [Security access extract](#security-access-extract).
+The same repository contains a second service, `ZEVO_SEC_ACCESS`, for the account and assignment population. That service is documented under [Security access extract](#security-access-extract).
 
 ## Pull and activate
 
@@ -22,49 +22,49 @@ The developer version is the package of classes started with transaction `ZABAPG
 
 ### Pull
 
-One abapGit pull loads both services into package `$ZEVOLVER_SEC2F` from branch `main`. The master language is English. The package object stored in the repository is `ZSEC_SETTINGS`; this installation assigns the pulled objects to `$ZEVOLVER_SEC2F`.
+One abapGit pull loads both services into package `$ZEVOLVER_SEC2F` from branch `main`. The master language is English. The package object stored in the repository is `ZEVO_SETTINGS`; this installation assigns the pulled objects to `$ZEVOLVER_SEC2F`.
 
 1. Open abapGit (transaction `ZABAPGIT`, or report `ZABAPGIT_STANDALONE`).
 2. Add the GitHub repository `https://github.com/aleo25672/sap-sec-extract.git` as an online repository, or open it if it is already linked. The same commits are on the Cursor remote `evolver/sap-sec-extract`.
 3. Select branch `main`.
 4. Set the package to `$ZEVOLVER_SEC2F` and the master language to English.
-5. On a system where an earlier pull left `ZAPI_SEC_ACCESS` as a header with no source, delete `R3TR SRVD ZAPI_SEC_ACCESS` before pulling. Delete it in ABAP Development Tools or SE80 when the object opens. When it does not open, delete that directory entry in SE03, Change Object Directory Entries. A new system has no such object. A definition that already has its source is updated by the pull.
+5. On a system where an earlier pull left `ZEVO_SEC_ACCESS` as a header with no source, delete `R3TR SRVD ZEVO_SEC_ACCESS` before pulling. Delete it in ABAP Development Tools or SE80 when the object opens. When it does not open, delete that directory entry in SE03, Change Object Directory Entries. A new system has no such object. A definition that already has its source is updated by the pull.
 6. Pull, then activate the imported objects.
 
-The interface views `ZI_SEC_USER`, `ZI_SEC_ROLE_ASSIGN`, `ZI_SEC_PROF_ASSIGN`, `ZI_SEC_ROLE`, `ZI_SEC_ROLE_HIER`, `ZI_SEC_ROLE_PROFILE`, `ZI_SEC_ROLE_AUTH`, `ZI_SEC_ROLE_ORG`, `ZI_SEC_PROFILE`, `ZI_SEC_PROF_AUTH`, `ZI_SEC_AUTH_VALUE`, `ZI_SEC_CRIT_AUTH`, `ZI_SEC_CRIT_VAR`, `ZI_SEC_USR_CHG`, and `ZI_SEC_ROLE_CHG` activate with a warning. Their tables (`USR02`, `UST04`, `AGR_USERS`, `AGR_DEFINE`, `AGR_AGRS`, `AGR_1016`, `AGR_1251`, `AGR_1252`, `USR10`, `USR11`, `UST10S`, `UST12`, `USCRAUTH`, `USCRAUTHID`, `USCRAUIDT`, `USRVARID`, `CDHDR`, `CDPOS`) are client-dependent, and the logon client is applied by the session. The warning leaves the views active.
+The interface views `ZI_ZEVO_USER`, `ZI_ZEVO_ROLE_ASSIGN`, `ZI_ZEVO_PROF_ASSIGN`, `ZI_ZEVO_ROLE`, `ZI_ZEVO_ROLE_HIER`, `ZI_ZEVO_ROLE_PROFILE`, `ZI_ZEVO_ROLE_AUTH`, `ZI_ZEVO_ROLE_ORG`, `ZI_ZEVO_PROFILE`, `ZI_ZEVO_PROF_AUTH`, `ZI_ZEVO_AUTH_VALUE`, `ZI_ZEVO_CRIT_AUTH`, `ZI_ZEVO_CRIT_VAR`, `ZI_ZEVO_USR_CHG`, and `ZI_ZEVO_ROLE_CHG` activate with a warning. Their tables (`USR02`, `UST04`, `AGR_USERS`, `AGR_DEFINE`, `AGR_AGRS`, `AGR_1016`, `AGR_1251`, `AGR_1252`, `USR10`, `USR11`, `UST10S`, `UST12`, `USCRAUTH`, `USCRAUTHID`, `USCRAUIDT`, `USRVARID`, `CDHDR`, `CDPOS`) are client-dependent, and the logon client is applied by the session. The warning leaves the views active.
 
-The pull imports both service definitions. `ZAPI_SEC_ACCESS` is stored the same way as `ZAPI_SEC_SETTINGS`: a header file and the CDS source in `zapi_sec_access.srvd.srvdsrv`. abapGit writes that definition after the views and classes it exposes, which is the create that produced `ZAPI_SEC_SETTINGS`. The source is:
+The pull imports both service definitions. `ZEVO_SEC_ACCESS` is stored the same way as `ZEVO_SEC_SETTINGS`: a header file and the CDS source in `zevo_sec_access.srvd.srvdsrv`. abapGit writes that definition after the views and classes it exposes, which is the create that produced `ZEVO_SEC_SETTINGS`. The source is:
 
 ```cds
 @EndUserText.label: 'Security access'
-define service ZAPI_SEC_ACCESS {
-  expose ZC_SEC_USER         as Users;
-  expose ZC_SEC_USRADDR      as UserAddresses;
-  expose ZC_SEC_ROLE_ASSIGN  as RoleAssignments;
-  expose ZC_SEC_PROF_ASSIGN  as ProfileAssignments;
-  expose ZC_SEC_ROLE         as Roles;
-  expose ZC_SEC_ROLE_HIER    as RoleHierarchy;
-  expose ZC_SEC_ROLE_PROFILE as RoleProfiles;
-  expose ZC_SEC_ROLE_AUTH    as RoleAuthorizations;
-  expose ZC_SEC_ROLE_ORG     as RoleOrgLevels;
-  expose ZC_SEC_PROFILE      as Profiles;
-  expose ZC_SEC_PROF_AUTH    as ProfileAuthorizations;
-  expose ZC_SEC_AUTH_VALUE   as AuthorizationValues;
-  expose ZC_SEC_CRIT_AUTH    as CriticalAuthorizations;
-  expose ZC_SEC_CRIT_VAR     as CriticalAuthorizationVariants;
-  expose ZC_SEC_USR_CHG      as UserChangeDocuments;
-  expose ZC_SEC_ROLE_CHG     as RoleChangeDocuments;
-  expose ZC_SEC_TCODE_USAGE  as TransactionUsage;
-  expose ZC_SEC_DEVKEY       as DeveloperKeys;
-  expose ZC_SEC_SNC          as SncNames;
-  expose ZC_SEC_OBJKEY       as ObjectAccessRegistrations;
-  expose ZC_SEC_USH04        as ProfileAssignmentHistory;
-  expose ZC_SEC_USH10        as ProfileChangeDocuments;
-  expose ZC_SEC_UST10C       as CompositeProfiles;
-  expose ZC_SEC_SALCFG       as AuditConfiguration;
-  expose ZC_SEC_SALFLT       as AuditFilterEvents;
-  expose ZC_SEC_SALEVT       as AuditEvents;
-  expose ZC_SEC_SYSLOG       as SystemLog;
+define service ZEVO_SEC_ACCESS {
+  expose ZC_ZEVO_USER         as Users;
+  expose ZC_ZEVO_USRADDR      as UserAddresses;
+  expose ZC_ZEVO_ROLE_ASSIGN  as RoleAssignments;
+  expose ZC_ZEVO_PROF_ASSIGN  as ProfileAssignments;
+  expose ZC_ZEVO_ROLE         as Roles;
+  expose ZC_ZEVO_ROLE_HIER    as RoleHierarchy;
+  expose ZC_ZEVO_ROLE_PROFILE as RoleProfiles;
+  expose ZC_ZEVO_ROLE_AUTH    as RoleAuthorizations;
+  expose ZC_ZEVO_ROLE_ORG     as RoleOrgLevels;
+  expose ZC_ZEVO_PROFILE      as Profiles;
+  expose ZC_ZEVO_PROF_AUTH    as ProfileAuthorizations;
+  expose ZC_ZEVO_AUTH_VALUE   as AuthorizationValues;
+  expose ZC_ZEVO_CRIT_AUTH    as CriticalAuthorizations;
+  expose ZC_ZEVO_CRIT_VAR     as CriticalAuthorizationVariants;
+  expose ZC_ZEVO_USR_CHG      as UserChangeDocuments;
+  expose ZC_ZEVO_ROLE_CHG     as RoleChangeDocuments;
+  expose ZC_ZEVO_TCODE_USAGE  as TransactionUsage;
+  expose ZC_ZEVO_DEVKEY       as DeveloperKeys;
+  expose ZC_ZEVO_SNC          as SncNames;
+  expose ZC_ZEVO_OBJKEY       as ObjectAccessRegistrations;
+  expose ZC_ZEVO_USH04        as ProfileAssignmentHistory;
+  expose ZC_ZEVO_USH10        as ProfileChangeDocuments;
+  expose ZC_ZEVO_UST10C       as CompositeProfiles;
+  expose ZC_ZEVO_SALCFG       as AuditConfiguration;
+  expose ZC_ZEVO_SALFLT       as AuditFilterEvents;
+  expose ZC_ZEVO_SALEVT       as AuditEvents;
+  expose ZC_ZEVO_SYSLOG       as SystemLog;
 }
 ```
 
@@ -72,13 +72,13 @@ define service ZAPI_SEC_ACCESS {
 
 The pull also imports both service bindings. Each binding is OData V4, Web API, version `0001`, and the pull publishes it. abapGit writes the binding after its service definition. The version that publishes during the pull is in [Prerequisite](#prerequisite). The published paths are:
 
-`/sap/opu/odata4/sap/zapi_sec_settings/srvd_a2x/sap/zapi_sec_settings/0001/`
+`/sap/opu/odata4/sap/zevo_sec_settings/srvd_a2x/sap/zevo_sec_settings/0001/`
 
-`/sap/opu/odata4/sap/zapi_sec_access/srvd_a2x/sap/zapi_sec_access/0001/`
+`/sap/opu/odata4/sap/zevo_sec_access/srvd_a2x/sap/zevo_sec_access/0001/`
 
-The OData `$metadata` for those paths is in [metadata/zapi_sec_settings.xml](metadata/zapi_sec_settings.xml) and [metadata/zapi_sec_access.xml](metadata/zapi_sec_access.xml). Each file is produced from the service definition and the custom entities in this repository. An entity set uses the name from `expose ... as`. Its entity type is that name with the suffix `Type`. `python3 metadata/build.py` writes the files again after an entity changes. abapGit ignores `metadata/`, so the pull does not import these files into the package.
+The OData `$metadata` for those paths is in [metadata/zevo_sec_settings.xml](metadata/zevo_sec_settings.xml) and [metadata/zevo_sec_access.xml](metadata/zevo_sec_access.xml). Each file is produced from the service definition and the custom entities in this repository. An entity set uses the name from `expose ... as`. Its entity type is that name with the suffix `Type`. `python3 metadata/build.py` writes the files again after an entity changes. abapGit ignores `metadata/`, so the pull does not import these files into the package.
 
-A binding that is already published is unpublished, updated, and published again. The path stays the same. Reload `$metadata` after the pull. When an entity set from this repository is absent from the entity container, unpublish that binding at version `0001` and publish it again. Do this for `ZAPI_SEC_SETTINGS` after a pull that adds entity sets, and for `ZAPI_SEC_ACCESS` as well.
+A binding that is already published is unpublished, updated, and published again. The path stays the same. Reload `$metadata` after the pull. When an entity set from this repository is absent from the entity container, unpublish that binding at version `0001` and publish it again. Do this for `ZEVO_SEC_SETTINGS` after a pull that adds entity sets, and for `ZEVO_SEC_ACCESS` as well.
 
 The service definitions and the bindings are in the repository, so a later pull updates them.
 
@@ -90,7 +90,7 @@ Run ABAP Unit on package `$ZEVOLVER_SEC2F`. The tests cover security classificat
 
 Published service:
 
-`/sap/opu/odata4/sap/zapi_sec_settings/srvd_a2x/sap/zapi_sec_settings/0001/`
+`/sap/opu/odata4/sap/zevo_sec_settings/srvd_a2x/sap/zevo_sec_settings/0001/`
 
 | Entity set | Source | What a row is |
 | --- | --- | --- |
@@ -298,7 +298,7 @@ Read-only OData V4 service for the accounts in the logon client, the roles and p
 
 Published service:
 
-`/sap/opu/odata4/sap/zapi_sec_access/srvd_a2x/sap/zapi_sec_access/0001/`
+`/sap/opu/odata4/sap/zevo_sec_access/srvd_a2x/sap/zevo_sec_access/0001/`
 
 | Entity set | Source | What a row is |
 | --- | --- | --- |
@@ -473,7 +473,7 @@ GET .../TransactionUsage?$filter=PeriodType eq 'D' and PeriodStart ge 2026-10-26
 
 `ObjectAccessRegistrations` is `ADIRACCESS`. `ProgramId` is `PGMID`, `ObjectType` is `OBJECT`, and `ObjectName` is `OBJ_NAME`. The table is client-independent. `ACCESSKEY` is not selected. The row exists because a key was entered for that object.
 
-`ProfileAssignmentHistory` is `USH04`, the history of the profile list on a user. `ChangedOn` is `MODDA`, `ChangedAt` is `MODTI`, and `ChangedBy` is `MODBE`. `ProfileCount` is `NRPRO`. `ProfileList` is `PROFS`, the profile names stored on that change. Pass `ChangedOn` with both a start and an end. A missing date is an error (message 005 of `ZSEC_ACCESS`). A date with no end is an error (message 002).
+`ProfileAssignmentHistory` is `USH04`, the history of the profile list on a user. `ChangedOn` is `MODDA`, `ChangedAt` is `MODTI`, and `ChangedBy` is `MODBE`. `ProfileCount` is `NRPRO`. `ProfileList` is `PROFS`, the profile names stored on that change. Pass `ChangedOn` with both a start and an end. A missing date is an error (message 005 of `ZEVO_ACCESS`). A date with no end is an error (message 002).
 
 `ProfileChangeDocuments` is `USH10`, the profile history header that report `RSUSR101` reads. `ProfileName` is `PROFN` and `Version` is `AKTPS`. `ChangedOn`, `ChangedAt`, and `ChangedBy` are `MODDA`, `MODTI`, and `MODBE`. The same closed `ChangedOn` filter is required. The added and removed authorization values are `USH12` and are not on this row.
 
@@ -483,7 +483,7 @@ GET .../TransactionUsage?$filter=PeriodType eq 'D' and PeriodStart ge 2026-10-26
 
 `AuditFilterEvents` is the selected content of each filter, which is the detail behind an SM19 filter screenshot. `Source` `Static` reads `RSAUPROF` for slots above `0000`, and uses `RSAUPROFEX-MSGVECT` when that extended vector is filled. `ProfileName` and `SlotNumber` match `AuditConfiguration`. Profiles `$KERNEL$`, `$CURPROF$`, `$FLAG$`, and `$CONFIG$` are not filters. `LineKind` `Event` is one selected message id in `LineValue`, such as `EUH` or `FU2`. The id is decoded from `MSGVECT`: one byte per subid in the order `0`–`9` then `A`–`Z`, and eight area bits `AU`, `BU`, `CU`, `DU`, `EU`, `FU`, `GU`, and `HU`. The message text shown on the SM19 screen is not in the row. `LineKind` `Class` is a filter that records a whole audit class, and `LineValue` is `Logon`, `Transaction start`, `Report`, `RFC logon`, `User master`, `RFC call`, `Other`, or `System`. `LineKind` `Filter` is a slot with no selected event and no selected class. `Source` `Dynamic` calls `RSAU_GET_AUDIT_CONFIG` on the application server that answered. `HostName` is that server and `ProfileName` is empty. `SlotNumber` is the position returned by the function. A dynamic change on another server is not in this response. When the shared-memory read fails, the static rows are still returned.
 
-`AuditEvents` is the SM20 evaluation on the application server that answered. `RSAU_READ_FILE` reads the audit files, which is the `RB_FILE` branch of report `RSAU_READ_LOG`. `RSAU_BUF_DATA` is the database buffer, the `RB_TBUF` branch. A row present in both is returned once, from the database. The local-directory option is not read, and there is no RFC to another server. `MessageId` is `AREA` and `SUBID` joined, three characters. `EventTimestamp` is `SLGDATTIM`, 16 characters. `EventOn` is the first eight digits of that stamp, so the caller filters a date. `ProcessId` is `SLGPROC`, `Client` is `SLGMAND`, and `UserName` is `SLGUSER`. On a database row, `SystemId` is `SID`, `InstanceName` is `INSTANCE`, `Counter` is the key counter, `Terminal` is `SLGLTRM2`, `TransactionCode` is `SLGTC`, `ProgramName` is `SLGREPNA`, `TerminalAddress` is `TERM_IPV6`, and `EventData` is `SAL_DATA`. On a file row, `SystemId` is the local system, `InstanceName` is the sender, `Counter` is `0`, `Terminal` is `SLGLTRM2`, and `EventData` is `SLGDATA`. The message text shown by SM20 is not in the row. Pass `EventOn` with both a start and an end. A missing date is an error (message 005 of `ZSEC_ACCESS`). A date with no end is an error (message 002). `Client` and `UserName` are optional. Omit them to read every client and every user. The files on the server may start later than the requested period.
+`AuditEvents` is the SM20 evaluation on the application server that answered. `RSAU_READ_FILE` reads the audit files, which is the `RB_FILE` branch of report `RSAU_READ_LOG`. `RSAU_BUF_DATA` is the database buffer, the `RB_TBUF` branch. A row present in both is returned once, from the database. The local-directory option is not read, and there is no RFC to another server. `MessageId` is `AREA` and `SUBID` joined, three characters. `EventTimestamp` is `SLGDATTIM`, 16 characters. `EventOn` is the first eight digits of that stamp, so the caller filters a date. `ProcessId` is `SLGPROC`, `Client` is `SLGMAND`, and `UserName` is `SLGUSER`. On a database row, `SystemId` is `SID`, `InstanceName` is `INSTANCE`, `Counter` is the key counter, `Terminal` is `SLGLTRM2`, `TransactionCode` is `SLGTC`, `ProgramName` is `SLGREPNA`, `TerminalAddress` is `TERM_IPV6`, and `EventData` is `SAL_DATA`. On a file row, `SystemId` is the local system, `InstanceName` is the sender, `Counter` is `0`, `Terminal` is `SLGLTRM2`, and `EventData` is `SLGDATA`. The message text shown by SM20 is not in the row. Pass `EventOn` with both a start and an end. A missing date is an error (message 005 of `ZEVO_ACCESS`). A date with no end is an error (message 002). `Client` and `UserName` are optional. Omit them to read every client and every user. The files on the server may start later than the requested period.
 
 `SystemLog` is the local SM21 file on the application server that answered. The read uses `RSLG_FILEINFO_INIT` and `RSLG_READ_FILE` for the local log. `InstanceName` is the sender. `FileNumber` and `FilePosition` are the file key. `MessageId` is `AREA` and `SUBID` joined, so the caller filters message ids such as `A14`, `A19`, and `A23`. The service does not hardcode those ids. `EventOn` and `EventAt` come from the log timestamp. `Client`, `UserName`, `TransactionCode`, `ProgramName`, `Terminal`, and `MessageData` come from the log entry. Pass a closed `EventOn`. The same messages apply: a missing date is message 005, and a date with no end is message 002. `Client`, `UserName`, and `MessageId` are optional filters applied after the file is read. The local file often does not keep a full fiscal year. There is no RFC to the logs of other application servers.
 
@@ -554,7 +554,7 @@ A failed check is an OData error. The response is not an empty list. Each check 
 
 ### Filters
 
-The same range filters, `$select`, `$orderby`, `$top`, `$skip`, and `$count` as the settings service. A filter on an unknown property is an error (message 002 of `ZSEC_ACCESS`). `ProfileAssignmentHistory` and `ProfileChangeDocuments` require `ChangedOn` with both a start and an end. `AuditEvents` and `SystemLog` require `EventOn` with both a start and an end. A missing date is message 005. A date with no end is message 002.
+The same range filters, `$select`, `$orderby`, `$top`, `$skip`, and `$count` as the settings service. A filter on an unknown property is an error (message 002 of `ZEVO_ACCESS`). `ProfileAssignmentHistory` and `ProfileChangeDocuments` require `ChangedOn` with both a start and an end. `AuditEvents` and `SystemLog` require `EventOn` with both a start and an end. A missing date is message 005. A date with no end is message 002.
 
 ```http
 GET .../Users?$filter=UserType eq 'A' and GloballyLocked eq 'X'
@@ -589,7 +589,7 @@ A read is the logon client. There is no RFC to other clients or other applicatio
 
 ### Install
 
-The abapGit pull for this service is in [Pull and activate](#pull-and-activate). The pull imports service definition `ZAPI_SEC_ACCESS` and binding `ZAPI_SEC_ACCESS`, and it publishes the binding.
+The abapGit pull for this service is in [Pull and activate](#pull-and-activate). The pull imports service definition `ZEVO_SEC_ACCESS` and binding `ZEVO_SEC_ACCESS`, and it publishes the binding.
 
 ## Repositories
 

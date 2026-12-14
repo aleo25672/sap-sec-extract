@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src"
 OUT = Path(__file__).resolve().parent
 
-SERVICES = ("zapi_sec_settings", "zapi_sec_access")
+SERVICES = ("zevo_sec_settings", "zevo_sec_access")
 
 EDMX = "http://docs.oasis-open.org/odata/ns/edmx"
 EDM = "http://docs.oasis-open.org/odata/ns/edm"
