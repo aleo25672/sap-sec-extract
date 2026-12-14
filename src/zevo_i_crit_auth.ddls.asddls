@@ -1,4 +1,4 @@
-@AbapCatalog.sqlViewName: 'ZISEC_CRIT_AUTH'
+@AbapCatalog.sqlViewName: 'ZEVOI_CRIT_AUTH'
 @AbapCatalog.compiler.compareFilter: true
 @AccessControl.authorizationCheck: #NOT_REQUIRED
 @EndUserText.label: 'Security access critical authorization'

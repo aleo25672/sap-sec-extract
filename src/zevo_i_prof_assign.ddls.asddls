@@ -1,4 +1,4 @@
-@AbapCatalog.sqlViewName: 'ZISEC_PROF_ASGN'
+@AbapCatalog.sqlViewName: 'ZEVOI_PROF_ASGN'
 @AbapCatalog.compiler.compareFilter: true
 @AccessControl.authorizationCheck: #NOT_REQUIRED
 @EndUserText.label: 'Security access profile assignment'

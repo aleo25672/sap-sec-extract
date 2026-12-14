@@ -1,4 +1,4 @@
-@AbapCatalog.sqlViewName: 'ZISEC_PROF_AUTH'
+@AbapCatalog.sqlViewName: 'ZEVOI_PROF_AUTH'
 @AbapCatalog.compiler.compareFilter: true
 @AccessControl.authorizationCheck: #NOT_REQUIRED
 @EndUserText.label: 'Security access profile authorization'

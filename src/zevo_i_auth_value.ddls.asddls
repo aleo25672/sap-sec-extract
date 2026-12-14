@@ -1,4 +1,4 @@
-@AbapCatalog.sqlViewName: 'ZISEC_AUTH_VALUE'
+@AbapCatalog.sqlViewName: 'ZEVOI_AUTH_VALUE'
 @AbapCatalog.compiler.compareFilter: true
 @AccessControl.authorizationCheck: #NOT_REQUIRED
 @EndUserText.label: 'Security access authorization value'

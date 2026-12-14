@@ -1,4 +1,4 @@
-@AbapCatalog.sqlViewName: 'ZISEC_USER'
+@AbapCatalog.sqlViewName: 'ZEVOI_USER'
 @AbapCatalog.compiler.compareFilter: true
 @AccessControl.authorizationCheck: #NOT_REQUIRED
 @EndUserText.label: 'Security access user'
