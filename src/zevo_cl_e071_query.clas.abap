@@ -82,7 +82,8 @@ CLASS zevo_cl_e071_query IMPLEMENTATION.
         as4text TYPE c LENGTH 60,
       END OF ty_text.
     DATA lt_text TYPE STANDARD TABLE OF ty_text.
-    DATA lt_request TYPE STANDARD TABLE OF c LENGTH 20.
+    TYPES ty_request TYPE c LENGTH 20.
+    DATA lt_request TYPE STANDARD TABLE OF ty_request WITH DEFAULT KEY.
     LOOP AT lt_object INTO DATA(ls_key).
       APPEND ls_key-trkorr TO lt_request.
     ENDLOOP.
