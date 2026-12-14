@@ -1,4 +1,4 @@
-@AbapCatalog.sqlViewName: 'ZISEC_CRIT_VAR'
+@AbapCatalog.sqlViewName: 'ZEVOI_CRIT_VAR'
 @AbapCatalog.compiler.compareFilter: true
 @AccessControl.authorizationCheck: #NOT_REQUIRED
 @EndUserText.label: 'Security access critical variant'

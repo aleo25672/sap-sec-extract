@@ -1,4 +1,4 @@
-@AbapCatalog.sqlViewName: 'ZISEC_ROLE_AUTH'
+@AbapCatalog.sqlViewName: 'ZEVOI_ROLE_AUTH'
 @AbapCatalog.compiler.compareFilter: true
 @AccessControl.authorizationCheck: #NOT_REQUIRED
 @EndUserText.label: 'Security access role authorization'
