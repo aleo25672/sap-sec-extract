@@ -17,7 +17,7 @@ CLASS zevo_cl_tcode_usage_auth IMPLEMENTATION.
     AUTHORITY-CHECK OBJECT 'S_TOOLS_EX'
       ID 'AUTH' FIELD 'S_TOOLS_EX_A'.
     IF sy-subrc <> 0.
-      ls_text-msgid = |ZEVO_ACCESS|.
+      ls_text-msgid = |ZEVO_SEC_ACCESS|.
       ls_text-msgno = |004|.
       RAISE EXCEPTION TYPE zevo_cx_access
         EXPORTING
