@@ -4,7 +4,7 @@
   <asx:values>
    <DEVC>
     <CTEXT>Security settings extract</CTEXT>
-    <DEVCLASS>ZSEC_SETTINGS</DEVCLASS>
+    <DEVCLASS>ZEVO_SETTINGS</DEVCLASS>
     <MASTERLANG>E</MASTERLANG>
     <PARENTCL></PARENTCL>
    </DEVC>

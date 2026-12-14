@@ -1,0 +1,30 @@
+@EndUserText.label: 'Security access'
+define service ZEVO_SEC_ACCESS {
+  expose ZC_ZEVO_USER         as Users;
+  expose ZC_ZEVO_USRADDR      as UserAddresses;
+  expose ZC_ZEVO_ROLE_ASSIGN  as RoleAssignments;
+  expose ZC_ZEVO_PROF_ASSIGN  as ProfileAssignments;
+  expose ZC_ZEVO_ROLE         as Roles;
+  expose ZC_ZEVO_ROLE_HIER    as RoleHierarchy;
+  expose ZC_ZEVO_ROLE_PROFILE as RoleProfiles;
+  expose ZC_ZEVO_ROLE_AUTH    as RoleAuthorizations;
+  expose ZC_ZEVO_ROLE_ORG     as RoleOrgLevels;
+  expose ZC_ZEVO_PROFILE      as Profiles;
+  expose ZC_ZEVO_PROF_AUTH    as ProfileAuthorizations;
+  expose ZC_ZEVO_AUTH_VALUE   as AuthorizationValues;
+  expose ZC_ZEVO_CRIT_AUTH    as CriticalAuthorizations;
+  expose ZC_ZEVO_CRIT_VAR     as CriticalAuthorizationVariants;
+  expose ZC_ZEVO_USR_CHG      as UserChangeDocuments;
+  expose ZC_ZEVO_ROLE_CHG     as RoleChangeDocuments;
+  expose ZC_ZEVO_TCODE_USAGE  as TransactionUsage;
+  expose ZC_ZEVO_DEVKEY       as DeveloperKeys;
+  expose ZC_ZEVO_SNC          as SncNames;
+  expose ZC_ZEVO_OBJKEY       as ObjectAccessRegistrations;
+  expose ZC_ZEVO_USH04        as ProfileAssignmentHistory;
+  expose ZC_ZEVO_USH10        as ProfileChangeDocuments;
+  expose ZC_ZEVO_UST10C       as CompositeProfiles;
+  expose ZC_ZEVO_SALCFG       as AuditConfiguration;
+  expose ZC_ZEVO_SALFLT       as AuditFilterEvents;
+  expose ZC_ZEVO_SALEVT       as AuditEvents;
+  expose ZC_ZEVO_SYSLOG       as SystemLog;
+}
